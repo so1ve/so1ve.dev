@@ -1,0 +1,185 @@
+---
+import { groups, site } from "../data/sites";
+import Layout from "../layouts/Layout.astro";
+
+const apexSuffix = `.${site.apex}`;
+
+function splitHost(host: string): { sub: string; rest: string } {
+	if (host.endsWith(apexSuffix)) {
+		return {
+			sub: host.slice(0, -apexSuffix.length),
+			rest: apexSuffix,
+		};
+	}
+
+	return { sub: host, rest: "" };
+}
+---
+
+<Layout
+	title={site.title}
+	description={site.description}
+	canonical={`https://${site.apex}/`}
+>
+	<header>
+		<h1>{site.apex}</h1>
+		<p class="subtitle">{site.subtitle}</p>
+	</header>
+
+	{
+		groups.map((group) => (
+			<section class="group">
+				<h2>{group.title}</h2>
+				<ul class="list">
+					{group.items.map((item) => {
+						const { sub, rest } = splitHost(item.host);
+						const href = item.href ?? `https://${item.host}`;
+
+						return (
+							<li class="row">
+								<span class="host-wrap">
+									<a class="host" href={href}>
+										<span class="host-sub">{sub}</span>
+										{rest && <span class="host-rest">{rest}</span>}
+									</a>
+									{item.private && (
+										<svg
+											class="lock"
+											viewBox="0 0 16 16"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.35"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											role="img"
+											aria-label="Private"
+										>
+											<title>Private</title>
+											<rect x="3" y="7" width="10" height="7" rx="1.5" />
+											<path d="M5.25 7V5a2.75 2.75 0 0 1 5.5 0v2" />
+										</svg>
+									)}
+								</span>
+								<span class="desc">{item.desc}</span>
+							</li>
+						);
+					})}
+				</ul>
+			</section>
+		))
+	}
+
+	<footer class="foot">
+		<span>{site.owner}</span>
+		{
+			site.links.map((link) => {
+				const isExternal = link.href.startsWith("http");
+
+				return (
+					<a
+						href={link.href}
+						target={isExternal ? "_blank" : undefined}
+						rel={isExternal ? "noopener noreferrer" : undefined}
+					>
+						{link.label}
+					</a>
+				);
+			})
+		}
+	</footer>
+</Layout>
+
+<style>
+	h1 {
+		margin: 0;
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--ink-strong);
+	}
+
+	.subtitle {
+		margin: 0.25rem 0 0;
+		color: var(--ink-muted);
+	}
+
+	.group {
+		margin-top: 2rem;
+	}
+
+	h2 {
+		margin: 0 0 0.45rem;
+		font-size: 12.5px;
+		font-weight: 400;
+		color: var(--ink-faint);
+	}
+
+	.list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.row {
+		display: grid;
+		grid-template-columns: 22ch minmax(0, 1fr);
+		align-items: baseline;
+		gap: 0.15rem 1.5ch;
+		padding: 0.18rem 0;
+	}
+
+	.host-wrap {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		justify-self: start;
+	}
+
+	.host-sub {
+		font-weight: 500;
+	}
+
+	.host-rest {
+		color: var(--ink-faint);
+		transition: color 90ms ease-out;
+	}
+
+	.host:hover .host-rest {
+		color: var(--accent);
+	}
+
+	.lock {
+		width: 12px;
+		height: 12px;
+		color: var(--ink-faint);
+		flex: none;
+		transform: translateY(-0.5px);
+	}
+
+	.desc {
+		color: var(--ink-muted);
+	}
+
+	.foot {
+		margin-top: 2.75rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--line);
+		color: var(--ink-faint);
+		font-size: 12.5px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.35rem 1.25rem;
+	}
+
+	@media (max-width: 560px) {
+		.row {
+			grid-template-columns: 1fr;
+			margin-bottom: 0.55rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.host-rest {
+			transition: none;
+		}
+	}
+</style>

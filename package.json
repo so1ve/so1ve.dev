@@ -1,0 +1,36 @@
+{
+	"name": "so1ve.dev",
+	"private": true,
+	"packageManager": "pnpm@10.18.2",
+	"type": "module",
+	"scripts": {
+		"build": "astro build",
+		"deploy": "astro build && cf deploy ./dist",
+		"dev": "astro dev",
+		"lint": "eslint . && prettier . --check",
+		"lint:fix": "eslint . --fix && prettier . --write",
+		"preview": "astro preview",
+		"typecheck": "astro check"
+	},
+	"dependencies": {
+		"@fontsource/ibm-plex-mono": "^5.3.2",
+		"astro": "^7.5.2"
+	},
+	"devDependencies": {
+		"@astrojs/check": "^0.9.6",
+		"@so1ve/eslint-config": "^3.9.1",
+		"@so1ve/prettier-config": "^3.9.1",
+		"cf": "^1.1.0",
+		"eslint": "^9.37.0",
+		"prettier": "^3.6.2",
+		"typescript": "^5.9.3"
+	},
+	"pnpm": {
+		"onlyBuiltDependencies": [
+			"@parcel/watcher",
+			"esbuild",
+			"unrs-resolver",
+			"workerd"
+		]
+	}
+}

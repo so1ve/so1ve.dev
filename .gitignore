@@ -1,0 +1,12 @@
+node_modules
+*.log*
+.astro
+.cloudflare
+.wrangler
+.cache
+.output
+.env
+.env.*
+dist
+.devenv
+.direnv

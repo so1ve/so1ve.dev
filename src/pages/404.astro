@@ -1,0 +1,28 @@
+---
+import { site } from "../data/sites";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title={`404 — ${site.title}`} description="Page not found.">
+	<h1>404</h1>
+	<p class="msg">Not found.</p>
+	<p class="back"><a href="/">{site.apex}</a></p>
+</Layout>
+
+<style>
+	h1 {
+		margin: 0;
+		font-size: 15px;
+		font-weight: 600;
+		color: var(--ink-strong);
+	}
+
+	.msg {
+		margin: 0.25rem 0 0;
+		color: var(--ink-muted);
+	}
+
+	.back {
+		margin: 1.5rem 0 0;
+	}
+</style>
