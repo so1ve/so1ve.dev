@@ -122,23 +122,27 @@ function splitHost(host: string): { sub: string; rest: string } {
 	}
 
 	.row {
-		display: grid;
-		grid-template-columns: 11.25rem minmax(0, 1fr);
-		align-items: start;
-		gap: 0.15rem 0.75rem;
-		padding: 0.18rem 0;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-start;
+		column-gap: 16px;
+		row-gap: 2px;
+		padding: 3px 0;
 	}
 
 	.host-wrap {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
-		justify-self: start;
+		flex: 0 0 auto;
+		min-width: 180px;
+		max-width: 100%;
 		min-height: 24px;
 	}
 
 	.host {
 		line-height: 24px;
+		white-space: nowrap;
 	}
 
 	.host-sub {
@@ -163,7 +167,10 @@ function splitHost(host: string): { sub: string; rest: string } {
 	}
 
 	.desc {
+		flex: 1 1 260px;
+		min-width: 0;
 		color: var(--ink-muted);
+		overflow-wrap: break-word;
 	}
 
 	.foot {
@@ -178,10 +185,20 @@ function splitHost(host: string): { sub: string; rest: string } {
 		gap: 0.35rem 1.25rem;
 	}
 
-	@media (max-width: 560px) {
+	@media (max-width: 520px) {
 		.row {
-			grid-template-columns: 1fr;
-			margin-bottom: 0.55rem;
+			margin-bottom: 0.45rem;
+		}
+
+		.host-wrap {
+			min-width: 0;
+		}
+	}
+
+	@media (max-width: 380px) {
+		.host {
+			white-space: normal;
+			overflow-wrap: anywhere;
 		}
 	}
 
