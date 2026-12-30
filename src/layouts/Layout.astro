@@ -1,7 +1,9 @@
 ---
-import "@fontsource/ibm-plex-mono/400.css";
-import "@fontsource/ibm-plex-mono/500.css";
-import "@fontsource/ibm-plex-mono/600.css";
+import font400 from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url";
+import font500 from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2?url";
+import font600 from "@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2?url";
+
+import "../styles/fonts.css";
 
 interface Props {
 	title: string;
@@ -20,6 +22,27 @@ const { title, description, canonical } = Astro.props;
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		{canonical && <link rel="canonical" href={canonical} />}
+		<link
+			rel="preload"
+			href={font400}
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href={font500}
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link
+			rel="preload"
+			href={font600}
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="me" href="https://github.com/so1ve" />
 		<meta
@@ -56,8 +79,9 @@ const { title, description, canonical } = Astro.props;
 		--accent: #255346;
 		--link-line: rgba(37, 83, 70, 0.35);
 		--font-mono:
-			"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas,
-			"Liberation Mono", "DejaVu Sans Mono", "Noto Sans Mono CJK SC", monospace;
+			"IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, "SFMono-Regular",
+			Menlo, Monaco, Consolas, "Liberation Mono", "DejaVu Sans Mono",
+			"Noto Sans Mono CJK SC", monospace;
 	}
 
 	@media (prefers-color-scheme: dark) {
@@ -88,7 +112,7 @@ const { title, description, canonical } = Astro.props;
 		color: var(--ink);
 		font-family: var(--font-mono);
 		font-size: 13.5px;
-		line-height: 1.8;
+		line-height: 24px;
 		font-variant-numeric: tabular-nums;
 		-webkit-font-smoothing: antialiased;
 	}
@@ -115,7 +139,7 @@ const { title, description, canonical } = Astro.props;
 	}
 
 	.page {
-		width: min(100%, 70ch);
+		width: min(100%, 35.5rem);
 		margin-inline: auto;
 		padding: clamp(2.5rem, 8vw, 5.5rem) 1.25rem 3.5rem;
 	}

@@ -93,6 +93,7 @@ function splitHost(host: string): { sub: string; rest: string } {
 	h1 {
 		margin: 0;
 		font-size: 15px;
+		line-height: 27px;
 		font-weight: 600;
 		color: var(--ink-strong);
 	}
@@ -109,6 +110,7 @@ function splitHost(host: string): { sub: string; rest: string } {
 	h2 {
 		margin: 0 0 0.45rem;
 		font-size: 12.5px;
+		line-height: 22px;
 		font-weight: 400;
 		color: var(--ink-faint);
 	}
@@ -121,9 +123,9 @@ function splitHost(host: string): { sub: string; rest: string } {
 
 	.row {
 		display: grid;
-		grid-template-columns: 22ch minmax(0, 1fr);
-		align-items: baseline;
-		gap: 0.15rem 1.5ch;
+		grid-template-columns: 11.25rem minmax(0, 1fr);
+		align-items: start;
+		gap: 0.15rem 0.75rem;
 		padding: 0.18rem 0;
 	}
 
@@ -132,6 +134,11 @@ function splitHost(host: string): { sub: string; rest: string } {
 		align-items: center;
 		gap: 0.45rem;
 		justify-self: start;
+		min-height: 24px;
+	}
+
+	.host {
+		line-height: 24px;
 	}
 
 	.host-sub {
@@ -165,6 +172,7 @@ function splitHost(host: string): { sub: string; rest: string } {
 		border-top: 1px solid var(--line);
 		color: var(--ink-faint);
 		font-size: 12.5px;
+		line-height: 22px;
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.35rem 1.25rem;
