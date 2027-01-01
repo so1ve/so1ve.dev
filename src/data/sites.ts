@@ -24,6 +24,7 @@ export const site = {
 	links: [
 		{ label: "mk1.io", href: "https://mk1.io" },
 		{ label: "GitHub", href: "https://github.com/so1ve" },
+		{ label: "Tangled", href: "https://tangled.org/so1ve.dev" },
 		{ label: "X", href: "https://x.com/so1v3" },
 		{ label: "Bluesky", href: "https://bsky.app/profile/so1ve.dev" },
 		{ label: "Email", href: "mailto:i@mk1.io" },
